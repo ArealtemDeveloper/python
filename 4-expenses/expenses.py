@@ -5,5 +5,6 @@ expenses_max = max(expenses)
 expenses_min = min(expenses)
 expenses_mean = expenses_sum / len(expenses)
 
-expenses_result = (f"Минимум - {expenses_min}, Максимум - {expenses_max}, Сумма - {expenses_sum}")
+expenses_result = (expenses_min, expenses_max, expenses_sum)
 print(expenses_result)
+print(expenses_mean)
