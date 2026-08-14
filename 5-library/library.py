@@ -1,9 +1,9 @@
 books = {
-    "Petrov": "Pupa",
-    "Petrov": "Lupa",
-    "Ivanov": "Tuta",
-    "Sergeev": "Guta"
+    "Pupa": "Petrov",
+    "Lupa": "Petrov",
+    "Tuta": "Ivanov",
+    "Guta": "Sergeev"
 }
 
-print(books.values())
-print(set(books.keys()))
+print(books.keys())
+print(set(books.values()))
