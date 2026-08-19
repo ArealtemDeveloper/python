@@ -7,6 +7,15 @@ books = {
     "Guta": "Sergeev"
 }
 
+class BooksProgrammError(Exception):
+    pass
+
+class BooksInvalidFieldParam(BooksProgrammError):
+    pass
+
+class BooksInvalidFilterName(BooksProgrammError):
+    pass
+
 method = sys.argv[1]
 field = sys.argv[2]
 
@@ -19,7 +28,7 @@ def sort_books(field: str):
         sorted_books = sorted(books.items(), key=lambda row: row[1])
 
     else:
-        return "Такого поля для сортировки нет"
+        raise BooksInvalidFieldParam("Такого поля для сортировки нет")
 
     return list(
         map(lambda row: f"{row[0]} — {row[1]}", sorted_books)
@@ -28,7 +37,7 @@ def sort_books(field: str):
 
 def use_console_method(method: str, field: str):
     if method not in ("filter", "sort"):
-        return "Такой метод не поддерживается"
+        raise BooksInvalidFieldParam("Такой метод не поддерживается")
 
     if method == "filter":
         filtered_books = filter(
@@ -43,6 +52,11 @@ def use_console_method(method: str, field: str):
     if method == "sort":
         return sort_books(field)
 
-
-print(use_console_method(method, field))
+try:
+    result = use_console_method(method, field)
+    print(result)
+except BooksInvalidFieldParam as e:
+    print(f"Ошибка: {e}")
+except BooksInvalidFilterName as e:
+    print(f"Ошибка: {e}")
     
