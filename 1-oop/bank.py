@@ -34,6 +34,10 @@ class BankAccount:
         self.balance -= amount
 
     def transfer_to(self, otheraccount: BankAccount, amount: float):
+        if self.balance < amount:
+            print("Недостаточно средств для совершения операции")
+            return
+
         self.withdraw(amount)
         otheraccount.deposit(amount)
 
