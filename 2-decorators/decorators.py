@@ -1,27 +1,25 @@
 from typing import Literal
 
 
+from typing import Literal
+
+
 def limit_args(max_value: int, mode: Literal["clip", "error"]):
     def decorator(func):
         def wrapper(*args, **kwargs):
-            if mode == "error" and (
-                args[0] > max_value or args[1] > max_value
-            ):
-                raise ValueError("Превышено значение элемента")
+            new_args = []
 
-            elif mode == "clip" and (
-                args[0] > max_value or args[1] > max_value
-            ):
-                if args[0] > max_value and args[1] <= max_value:
-                    return func(max_value, args[1], **kwargs)
+            for arg in args:
+                if arg > max_value:
+                    if mode == "error":
+                        raise ValueError("Превышено значение элемента")
 
-                elif args[1] > max_value and args[0] <= max_value:
-                    return func(args[0], max_value, **kwargs)
-
+                    if mode == "clip":
+                        new_args.append(max_value)
                 else:
-                    return func(max_value, max_value, **kwargs)
+                    new_args.append(arg)
 
-            return func(*args, **kwargs)
+            return func(*new_args, **kwargs)
 
         return wrapper
 
